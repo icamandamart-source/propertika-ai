@@ -24,9 +24,9 @@
 
 ### 1.1 Buka Project Firebase
 ```
-https://console.firebase.google.com/project/smooth-icon-clkcn
+https://console.firebase.google.com/project/homique-d18f8
 ```
-> Project ID dari `firebase-applet-config.json`: **`smooth-icon-clkcn`**
+> Project ID dari `firebase-applet-config.json`: **`homique-d18f8`**
 
 ### 1.2 Enable Authentication Providers
 1. **Authentication** → **Sign-in method**
@@ -52,7 +52,7 @@ npm run admin:create -- --uid "<UID>" --email "email-anda@gmail.com"
 Script menulis `admins/{uid}` ke database yang dipakai aplikasi
 (`VITE_FIREBASE_FIRESTORE_DB`) dan **menolak** service account dari project lain.
 
-Manual (kalau terpaksa): Firebase Console → pilih project **smooth-icon-clkcn**
+Manual (kalau terpaksa): Firebase Console → pilih project **homique-d18f8**
 → Firestore → pilih database **`ai-studio-propertikaai-...`** (bukan `(default)`,
 bukan project lain) → Start collection `admins` → Document ID = **UID**
 → field `email` = email Anda.
@@ -67,13 +67,13 @@ bukan project lain) → Start collection `admins` → Document ID = **UID**
 
 ### 1.6 Service Account (Firebase Admin SDK)
 1. **Project Settings** (⚙️) → **Service accounts** → **Generate new private key**
-   (pastikan project yang terbuka = **smooth-icon-clkcn**)
+   (pastikan project yang terbuka = **homique-d18f8**)
 2. Download JSON, lalu escape otomatis:
    ```powershell
    .\scripts\escape-service-account.ps1 -InputFile .\service-account.json -OutputFile sa.txt
    ```
 3. Paste isi `sa.txt` ke `.env` sebagai **satu baris**: `FIREBASE_SERVICE_ACCOUNT=...`
-4. Cek: `npm run verify:online` → harus muncul `✅ Firebase Admin: smooth-icon-clkcn`
+4. Cek: `npm run verify:online` → harus muncul `✅ Firebase Admin: homique-d18f8`
 
 ---
 
@@ -199,7 +199,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1
 # Install Firebase CLI (kalau belum)
 npm install -g firebase-tools
 
-# Login dengan akun Google PEMILIK project smooth-icon-clkcn
+# Login dengan akun Google PEMILIK project homique-d18f8
 firebase login:add
 
 # Pastikan akun & project benar (jangan pakai akun lain)
@@ -210,7 +210,7 @@ firebase projects:list
 npm run rules:deploy
 ```
 
-> ⚠️ `.firebaserc` default sekarang `smooth-icon-clkcn`. Jangan jalankan
+> ⚠️ `.firebaserc` default sekarang `homique-d18f8`. Jangan jalankan
 > `firebase deploy` tanpa `--project` memakai akun yang punya akses ke project lain.
 >
 > Rules bisa diuji lokal tanpa kredensial cloud: `npm run test:rules` (45 test).

@@ -20,7 +20,7 @@
     "verify": "node scripts/verify-setup.mjs",
     "verify:online": "node scripts/verify-setup.mjs --online",
     "admin:create": "node scripts/create-admin.mjs",
-    "rules:deploy": "firebase deploy --only firestore:rules --project smooth-icon-clkcn",
+    "rules:deploy": "node scripts/deploy-rules.mjs",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit",
