@@ -32,5 +32,5 @@
     "vitest.config.ts",
     "playwright.config.ts"
   ],
-  "exclude": ["dist", "node_modules", "server/src", "server/dist", "client"]
+  "exclude": ["dist", "node_modules"]
 }
