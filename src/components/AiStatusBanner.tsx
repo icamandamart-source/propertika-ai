@@ -19,24 +19,6 @@ export default function AiStatusBanner({ health, capability = 'text', showStorag
     );
   }
 
-  if (capability === 'image') {
-    const provider = health.imageProvider ?? (health.aiEnabled ? 'gemini' : 'none');
-    if (provider !== 'none') return null;
-
-    return (
-      <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-        <span>
-          <strong className="font-semibold">Fitur gambar AI belum aktif.</strong> Isi{' '}
-          <code className="rounded bg-white/70 px-1.5 py-0.5 text-xs">CLOUDFLARE_ACCOUNT_ID</code> dan{' '}
-          <code className="rounded bg-white/70 px-1.5 py-0.5 text-xs">CLOUDFLARE_API_TOKEN</code> di berkas{' '}
-          <code className="rounded bg-white/70 px-1.5 py-0.5 text-xs">.env</code>, lalu jalankan ulang server.
-          Pendaftaran Cloudflare gratis dan tidak perlu kartu kredit — kuotanya 10.000 neuron per hari.
-        </span>
-      </div>
-    );
-  }
-
   const storageInfo = showStorage && health.storageDriver ? (
     health.storageDriver === 'cloudinary' ? (
       <div className="mt-2 flex items-center gap-1.5 rounded-lg bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-700">
@@ -56,6 +38,27 @@ export default function AiStatusBanner({ health, capability = 'text', showStorag
       </div>
     )
   ) : null;
+
+  if (capability === 'image') {
+    const provider = health.imageProvider ?? (health.aiEnabled ? 'gemini' : 'none');
+    if (provider !== 'none') return storageInfo;
+
+    return (
+      <>
+        <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>
+            <strong className="font-semibold">Fitur gambar AI belum aktif.</strong> Isi{' '}
+            <code className="rounded bg-white/70 px-1.5 py-0.5 text-xs">CLOUDFLARE_ACCOUNT_ID</code> dan{' '}
+            <code className="rounded bg-white/70 px-1.5 py-0.5 text-xs">CLOUDFLARE_API_TOKEN</code> di berkas{' '}
+            <code className="rounded bg-white/70 px-1.5 py-0.5 text-xs">.env</code>, lalu jalankan ulang server.
+            Pendaftaran Cloudflare gratis dan tidak perlu kartu kredit — kuotanya 10.000 neuron per hari.
+          </span>
+        </div>
+        {storageInfo}
+      </>
+    );
+  }
 
   if (health.aiEnabled) return storageInfo;
 
