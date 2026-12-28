@@ -33,7 +33,7 @@ services:
         value: "(default)"
 
       # Required - Firebase Admin (from Firebase Console > Project Settings > Service Accounts > Generate new private key)
-      # Paste the ENTIRE JSON as one line (escape newlines as \n)
+      # Paste the ENTIRE JSON as one line (escape newline private key as \u000a, NOT \n)
       - key: FIREBASE_SERVICE_ACCOUNT
         sync: false
       - key: AI_QUOTA_BACKEND
