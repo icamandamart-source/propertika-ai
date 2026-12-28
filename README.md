@@ -452,7 +452,7 @@ Tanpa emulator, file uji tersebut otomatis dilewati oleh `npm test`.
    produksi ke Authorized domains, buat database Firestore, lalu buat dokumen `admins/{uid}`
    untuk admin pertama.
 3. **Aturan keamanan** — deploy `firestore.rules`:
-   `npx firebase-tools deploy --only firestore:rules --project homique-d18f8`.
+   `npm run rules:deploy` (mengunci ke `--project smooth-icon-clkcn`).
 4. **App Check & kuota** — daftarkan App Check dengan **Fraud Defense (reCAPTCHA Enterprise)**, isi
    `VITE_FIREBASE_APP_CHECK_SITE_KEY`, kredensial Firebase Admin, lalu set
    `APP_CHECK_REQUIRED=true` dan `AI_QUOTA_BACKEND=firestore`.
